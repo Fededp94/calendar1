@@ -1,0 +1,313 @@
+.pagina {
+  min-height: 100vh;
+  width: 100%;
+  background: #ff8fc7;
+  padding: clamp(14px, 3vw, 28px);
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+/* Navigazione del mese */
+
+.barra-navigazione {
+  width: min(1200px, 100%);
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.freccia {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 1;
+  color: #333333;
+}
+
+.freccia:focus,
+.freccia:focus-visible,
+.freccia:active {
+  outline: none;
+  box-shadow: none;
+}
+
+.freccia:hover {
+  color: white;
+}
+
+/* Griglia del calendario */
+
+.griglia {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 16px);
+  align-items: stretch;
+}
+
+.cella {
+  box-sizing: border-box;
+  height: clamp(70px, 12vw, 110px);
+  border: 0;
+  outline: none;
+  border-radius: 20px;
+}
+
+.cella--giorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(0deg, #fac000 0%, #fae100 100%);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cella--giorno:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+  }
+}
+
+.cella--giorno:active {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.giorno-numero {
+  font-size: clamp(22px, 3.6vw, 40px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+  text-align: center;
+}
+
+.giorno-testo {
+  margin-top: 6px;
+  padding: 0 6px;
+  font-size: clamp(10px, 1.2vw, 12px);
+  letter-spacing: 0.3px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.cella--occupata {
+  background: linear-gradient(0deg, #f21f1f 0%, #f06735 100%);
+}
+
+.giorno-impegno {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 10px;
+  font-size: 20px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.95);
+  text-align: center;
+}
+
+.cella--vuota {
+  background: transparent;
+}
+
+/* Mese e anno */
+
+.cella--logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: transparent;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-testo {
+  font-size: clamp(16px, 2.2vw, 26px);
+  letter-spacing: 3px;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.55);
+  text-transform: capitalize;
+}
+
+/* Finestra degli impegni */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.modal {
+  width: min(520px, 100%);
+  padding: 16px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-titolo {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.modal-testo {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 5px solid #ff8fc7;
+  border-radius: 12px;
+  resize: none;
+  font-family: sans-serif;
+  font-size: 20px;
+}
+
+.emoji-pannello {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 2px solid #ff8fc7;
+  border-radius: 14px;
+}
+
+.modal-bottoni {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn--ghost {
+  background: #333333;
+}
+
+.btn--ok {
+  background: #333333;
+  color: white;
+}
+
+/* Telefono in verticale e in orizzontale */
+
+@media (max-width: 600px),
+  (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 44px minmax(0, 1fr);
+    gap: 6px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .barra-navigazione {
+    margin: 0;
+  }
+
+  .freccia {
+    padding: 0;
+    font-size: 40px;
+  }
+
+  .griglia {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(48px, 1fr);
+    gap: 8px;
+  }
+
+  /* Il mese occupa la prima riga, i giorni partono dalla seconda. */
+  .cella--logo {
+    grid-column: 1 / -1;
+    justify-content: center;
+    height: auto;
+  }
+
+  .logo-testo {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    margin-bottom: 5%;
+  }
+
+  .cella--logoSpazio,
+  .cella--vuota {
+    display: none;
+  }
+
+  .cella--giorno {
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 4px;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .giorno-numero {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+
+  .giorno-impegno {
+    min-width: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .modal-bottoni {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 8px 2px;
+    color: white;
+  }
+}
